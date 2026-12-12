@@ -1,0 +1,38 @@
+{
+  "name": "snapppay-flow-inspector",
+  "version": "3.4.0",
+  "description": "مرورگر + نمایشگر وب‌سرویس‌های اسنپ‌پی (Electron)",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "ir.local.snapppay.inspector",
+    "productName": "SnappPay Flow Inspector",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "SnappPay-Flow-Inspector-${version}-portable.exe"
+    }
+  },
+  "author": "SnappPay Flow Inspector",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USER/snapppay-inspector.git"
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>SnappPay Flow Inspector</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="left">
+    <header class="bar">
+      <b class="title">وب‌سرویس‌های اسنپ‌پی</b>
+      <span class="grow"></span>
+      <button id="btnRedact" class="chip" title="پنهان‌کردن توکن، رمز و کوکی (پیش‌فرض: خاموش)">🔓 پنهان‌سازی: خاموش</button>
+      <button id="btnUpdate" title="بررسی و دریافت آخرین نسخه از GitHub">⬆ بروزرسانی</button>
+      <button id="btnExport" title="خروجی JSON">⭳ JSON</button>
+      <button id="btnClear" title="پاک کردن لاگ">🗑</button>
+      <button id="btnSettings" title="تنظیمات">⚙</button>
+    </header>
+
+    <nav class="tabbar" id="tabs">
+      <button data-tab="log" class="sel">📋 لاگ درخواست‌ها</button>
+      <button data-tab="process">🧭 فرایند و API</button>
+      <button data-tab="creds">🔑 رمزها و توکن</button>
+    </nav>
+
+    <section id="viewLog" class="view">
+      <div id="flow" class="flow" dir="rtl"></div>
+      <div class="filters" dir="rtl">
+        <label><input type="checkbox" id="fApi" checked> وب‌سرویس</label>
+        <label><input type="checkbox" id="fBrowser" checked> مرورگر</label>
+        <input id="fText" type="search" placeholder="جستجو در URL و بدنه…" dir="auto">
+        <span id="count" class="muted"></span>
+      </div>
+      <div id="log"></div>
+    </section>
+
+    <section id="viewProcess" class="view scroll" hidden></section>
+    <section id="viewCreds" class="view scroll" hidden></section>
+
+    <section id="settings" hidden dir="rtl">
+      <div class="sbody">
+        <h3>تنظیمات <button id="sClose" class="x">✕</button></h3>
+
+        <fieldset><legend>دامنه‌ی فروشگاه</legend>
+          <label>دامنه‌ی ثبت‌شده نزد اسنپ‌پی (برای returnURL؛ نیاز به راه‌اندازی مجدد)</label><input id="demoHost" dir="ltr" placeholder="hematiangold.com">
+        </fieldset>
+
+        <fieldset><legend>بروزرسانی</legend>
+          <label>مخزن GitHub (owner/repo؛ خالی = پیش‌فرض برنامه)</label><input id="updateRepo" dir="ltr" placeholder="user/snapppay-inspector">
+          <small id="ver" class="muted"></small>
+        </fieldset>
+
+        <fieldset><legend>حالت شبیه‌ساز</legend>
+          <label><input type="checkbox" id="mock"> شبیه‌سازی وب‌سرویس‌ها و درگاه اسنپ‌پی (وقتی درگاه واقعی هنوز فعال نشده؛ چیزی به اسنپ‌پی ارسال نمی‌شود)</label>
+        </fieldset>
+
+        <fieldset><legend>اتصال به سرور اسنپ‌پی</legend>
+          <label>Base URL</label><input id="baseUrl" dir="ltr">
+          <label>client_id</label><input id="clientId" dir="ltr">
+          <label>client_secret</label><input id="clientSecret" type="text" dir="ltr">
+          <label>username</label><input id="username" dir="ltr">
+          <label>password</label><input id="password" type="text" dir="ltr">
+        </fieldset>
+
+        <div class="actions"><button id="sSave" class="primary">ذخیره</button></div>
+      </div>
+    </section>
+  </aside>
+
+  <div id="splitter" title="بکشید تا اندازه تغییر کند"></div>
+
+  <main id="right">
+    <div class="bar nav" dir="ltr">
+      <button id="nBack" title="Back">◀</button>
+      <button id="nFwd" title="Forward">▶</button>
+      <button id="nReload" title="Reload">⟳</button>
+      <input id="url" spellcheck="false" placeholder="https://…">
+      <button id="nGo">Go</button>
+      <button id="nCookies" title="پاک کردن کوکی/نشست سایت">🍪✕</button>
+      <button id="nDev" title="DevTools">🛠</button>
+    </div>
+    <div id="viewport"></div>
+  </main>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
